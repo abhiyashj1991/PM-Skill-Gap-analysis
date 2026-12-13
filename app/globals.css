@@ -53,8 +53,8 @@ p { margin: 0 0 14px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .steps { padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 16px; margin: 20px 0 0; }
-.steps li { counter-increment: s; position: relative; padding-left: 48px; }
-.steps li::before {
+.steps > li { counter-increment: s; position: relative; padding-left: 48px; }
+.steps > li::before {
   content: counter(s); position: absolute; left: 0; top: 0;
   width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
   background: var(--brick); color: #fff; font-weight: 800; font-size: 15px;
@@ -86,4 +86,49 @@ tbody tr:first-child strong { color: var(--brick); }
   .stack thead { display: none; }
   .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
   .stack td { border: 0; padding: 2px 0; }
+}
+
+/* v0.3 */
+.mt { margin-top: 36px; }
+.small { font-size: 15px; color: var(--mute); }
+.proof { margin: 8px 0 0; padding-left: 18px; font-size: 15.5px; color: var(--mute); display: grid; gap: 2px; }
+.proof strong { color: var(--ink); font-weight: 600; }
+
+.radar, .octo { margin: 24px 0 8px; }
+.radar svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; overflow: visible; }
+.radar .ring { fill: none; stroke: var(--rule); }
+.radar .spoke { stroke: var(--rule); }
+.radar .tgt { fill: none; stroke: var(--brick); stroke-width: 2; stroke-dasharray: 6 5; }
+.radar .cur { fill: var(--ink); fill-opacity: .14; stroke: var(--ink); stroke-width: 2; }
+.radar .lbl { fill: var(--mute); font: 500 13.5px "Schibsted Grotesk", sans-serif; dominant-baseline: middle; }
+.radar .lbl.gap { fill: var(--brick); font-weight: 700; }
+figcaption { font-size: 14px; color: var(--mute); text-align: center; margin-top: 10px; }
+.key { display: inline-block; width: 16px; height: 10px; vertical-align: middle; margin: 0 4px 0 10px; border-radius: 2px; }
+.key.cur { background: color-mix(in srgb, var(--ink) 18%, transparent); border: 2px solid var(--ink); }
+.key.tgt { border: 2px dashed var(--brick); }
+
+.phases { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.phases li { background: var(--soft); border-radius: 10px; padding: 14px 16px; border-top: 3px solid var(--brick); }
+.phases strong { display: block; }
+.phases span { font-size: 15px; color: var(--mute); }
+
+.octo svg { width: 100%; display: block; }
+.octo .arms { stroke: var(--brick); opacity: .85; }
+.octo .suckers circle { fill: var(--bg); }
+.octo .head { fill: var(--brick); }
+.octo .eye { fill: var(--bg); }
+.octo .hname { fill: #fff; font: 800 22px "Schibsted Grotesk", sans-serif; }
+.octo .pbox { fill: var(--soft); stroke: var(--rule); }
+.octo .pname { fill: var(--ink); font: 700 16px "Schibsted Grotesk", sans-serif; }
+.octo .parea { fill: var(--mute); font: 500 14px "Schibsted Grotesk", sans-serif; }
+
+.pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.pillar { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+.pillar h3 { margin: 0; }
+.pillar .q { font-size: 14px; color: var(--brick); margin: 0 0 8px; }
+.area { padding: 8px 0; border-top: 1px solid var(--rule); }
+.area strong { display: block; font-size: 15.5px; }
+.area span { font-size: 14px; color: var(--mute); }
+@media (max-width: 600px) {
+  .phases, .pillars { grid-template-columns: minmax(0, 1fr); }
 }
