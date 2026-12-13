@@ -75,7 +75,7 @@ npm run build   # static site in out/
 **GitHub Pages (set up).** `.github/workflows/pages.yml` builds the site and publishes it on every push to `main`.
 1. One-time: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Push to `main` (or run the workflow from the **Actions** tab).
-3. Live at `https://abhiyashj1991.github.io/pm-skill-gap-analysis/`.
+3. Live at `https://abhiyashj1991.github.io/PM-Skill-Gap-analysis/ (the path is case-sensitive)`.
 
 The workflow sets `PAGES_BASE_PATH` so assets load under the repo path. Leave it unset everywhere else.
 
