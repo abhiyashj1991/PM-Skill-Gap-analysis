@@ -2,14 +2,11 @@ type Row = { area: string; current: number; target: number };
 
 // Sample data: a PM aiming for Senior PM on the AI / Agent track.
 const rows: Row[] = [
-  { area: "A1 Strategy", current: 2, target: 3 },
-  { area: "A2 Discovery", current: 3.3, target: 4 },
-  { area: "B1 Delivery", current: 4, target: 4 },
-  { area: "B2 Data", current: 2.3, target: 3 },
-  { area: "C1 Tech and design", current: 3.5, target: 3 },
-  { area: "C2 AI fluency", current: 2.5, target: 4 },
-  { area: "D1 Influence", current: 3, target: 3 },
-  { area: "D2 People", current: 2.5, target: 2 },
+  { area: "1. Customer and data insight", current: 3.2, target: 4 },
+  { area: "2. Strategy and business", current: 2.3, target: 3 },
+  { area: "3. Execution and delivery", current: 3.8, target: 4 },
+  { area: "4. Technical and AI fluency", current: 2.7, target: 4 },
+  { area: "5. Influence and leadership", current: 3.2, target: 3 },
 ];
 
 const C = 230;
@@ -35,7 +32,7 @@ export default function RadarChart() {
         <polygon className="tgt" points={poly("target")} />
         <polygon className="cur" points={poly("current")} />
         {rows.map((r, i) => {
-          const [x, y] = pt(i, 5.9);
+          const [x, y] = pt(i, 5.7);
           const gap = r.target - r.current;
           return (
             <text key={r.area} x={x} y={y} textAnchor={Math.abs(x - C) < 10 ? "middle" : x > C ? "start" : "end"} className={gap >= 1 ? "lbl gap" : "lbl"}>

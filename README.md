@@ -10,7 +10,7 @@ This repo has three things:
 | Claude Skill | `skill/pm-skill-gap-analysis/SKILL.md` (zipped in `public/`) | The same instructions packaged as a Claude Skill. |
 | Landing page | `app/`, `components/` | Next.js 15 + TypeScript site that explains the tool and lets people copy or download it. |
 
-Current version: **v0.4** (December 2026).
+Current version: **v0.5** (December 2026).
 
 ---
 
@@ -19,7 +19,7 @@ Current version: **v0.4** (December 2026).
 1. **Intake.** Upload your CV (required) and share your LinkedIn URL. Pick a target level (APM to Director+), a track (Core PM, AI / Agent PM, FDE PM) and a mode (Quick scan, about 5 minutes, or Deep dive, about 20 minutes). Optionally add PRDs, launch results, talks, GitHub, a portfolio or a job post.
 2. **Your profile.** The chat reads every source, cross-checks the CV against LinkedIn, and shows a profile card: career arc, best outcomes, PM archetype and superpower. You correct anything it got wrong.
 3. **A few questions** (Deep dive). Up to 2 rounds of at most 5 questions about real projects, aimed at the skills with the weakest evidence.
-4. **Scoring.** 22 skills (25 on the FDE track) scored 1 to 5, weighted by source quality, each with evidence and a confidence level.
+4. **Scoring.** 15 skills (18 on the FDE track) scored 1 to 5, weighted by source quality, each with evidence and a confidence level.
 5. **Your report.** Snapshot, radar chart, blind-spot check, skill tables per pillar, top 3 gaps, 90-day roadmaps, quick wins, CV bullet rewrites, interview story bank, and a 12-month path.
 6. **What next.** A menu: compare with a job description, practise an interview, build a weekly calendar, rewrite your LinkedIn About, run a 360 with your manager, or challenge a score.
 
@@ -29,21 +29,22 @@ If the chat can browse, it opens the public profile. LinkedIn often shows a logi
 
 ## The framework
 
-4 pillars, 8 areas, 22 skills. Scale: 1 Aware, 2 Practising, 3 Independent, 4 Multiplier, 5 Shaper.
+5 pillars × 3 skills = 15 core skills; FDE PMs add a 6th pillar (18 skills). The pillars follow the PM loop: understand the customer → decide what matters → ship it → use technology and AI well → lead people through it.
 
-| Pillar | Area | Skills |
-| --- | --- | --- |
-| A. Product thinking | A1 Strategy and business | Vision and strategy; market and competitive insight; business model and pricing |
-| | A2 Customer discovery | User research; problem framing; experimentation |
-| B. Execution | B1 Delivery | Prioritisation and roadmapping; shipping with engineering and design; launch and go-to-market |
-| | B2 Data and outcomes | Metrics design; data analysis; measuring impact |
-| | B3 Field deployment (FDE only) | Solution scoping with customers; deployment and integration; field-to-product feedback |
-| C. Technology and AI | C1 Technical and design | Technical and systems understanding; design and UX sense |
-| | C2 AI fluency | AI product sense; agent design; evals and quality; AI cost, risk and safety |
-| D. Leadership | D1 Influence | Stakeholder management; communication and storytelling |
-| | D2 People and org | Coaching and people leadership; building team and process |
+| Pillar | Skills |
+| --- | --- |
+| 1. Customer and data insight | Customer discovery · Data and experimentation · Product and UX sense |
+| 2. Strategy and business | Vision and strategy · Business and outcomes · Roadmap and prioritisation |
+| 3. Execution and delivery | Scoping and specs · Shipping with the team · Launch and adoption |
+| 4. Technical and AI fluency | Technical and systems fluency · AI product sense and prototyping · AI quality and agents |
+| 5. Influence and leadership | Stakeholder alignment · Communication and storytelling · People leadership |
+| 6. Field deployment (FDE track) | Customer solution scoping · Deployment and integration · Field-to-product loop |
 
-Target levels per role and track adjustments are in the instruction file. They are a first draft based on public PM career ladders and should be calibrated with testers.
+Scale: 1 Aware, 2 Practising, 3 Independent, 4 Multiplier, 5 Shaper. The instruction file defines what level 3 and level 5 look like for every skill, target levels per role (APM to Director+), and track adjustments.
+
+**Sources.** Synthesised from [Ravi Mehta's Product Competency Toolkit](https://www.intelligentpeople.co.uk/candidate-advice/product-competency-toolkit/) (Execution, Customer Insight, Strategy, Influence), [Intercom's PM career ladder](https://www.intercom.com/blog/evolving-your-product-management-career-ladder/) (Insights, Strategy, Execution, Outcomes, Leadership), the [Product-Led Alliance skills framework](https://www.productledalliance.com/product-management-skills-framework/) (Execution, Insights, Strategy, Influence), [John Cutler's 12 PM competencies](https://www.pendo.io/de-de/pendo-blog/12-core-competencies-product-managers/), and current AI PM practice ([O'Reilly: five skills of an AI PM](https://www.oreilly.com/radar/the-five-skills-i-actually-use-every-day-as-an-ai-pm-and-how-you-can-too/): prototyping, observability, evals, technical intuition).
+
+**Why this shape.** Every major model converges on Insight, Strategy, Execution and Influence. We keep those four, add Technical and AI fluency as its own pillar because AI work (prototyping, evals, agents) is now a core PM skill, and merge overlapping items (for example research + problem framing, metrics + analysis + experiments, stakeholders + managing up) so each skill is distinct and scorable.
 
 **Scoring.** Gap = target − current. Priority = gap × weight (1.5 for priority skills of the track or job description) × confidence. Readiness % = how much of the target bar the evidence covers. Source weights favour shipped results and real documents over CV claims and self-ratings.
 
@@ -98,7 +99,7 @@ The site stores nothing. Users share their CV and files inside their own AI chat
 
 ```
 app/                  Next.js app (page, layout, styles)
-components/           CopyButton, RadarChart, SkillOctopus
+components/           CopyButton, RadarChart (sample radar), SkillOctopus (skill map)
 public/               instruction file (.md, .txt) and Claude Skill zip
 skill/                Claude Skill source (SKILL.md)
 docs/                 tester feedback form

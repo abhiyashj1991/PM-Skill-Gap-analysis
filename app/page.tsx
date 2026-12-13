@@ -9,13 +9,13 @@ const instructions = readFileSync(
   "utf8",
 );
 
-const VERSION = "v0.4 · December 2026";
+const VERSION = "v0.5 · December 2026";
 
 const highlights = [
   "Free. Runs in the AI chat you already use: Claude, ChatGPT or Gemini.",
   "Starts from your CV and LinkedIn URL, then reads any other proof of work: PRDs, launches, metrics, talks, GitHub.",
   "Shows you a profile card first, with your PM archetype and superpower, and asks follow-up questions before scoring.",
-  "Scores 22 skills in 4 pillars against your target level and track: Core, AI / Agent, or FDE PM.",
+  "Scores 15 skills in 5 pillars, built from leading PM competency models, against your target level and track: Core, AI / Agent, or FDE PM.",
   "Gives you a readiness score, a skill radar chart and a blind-spot check.",
   "Builds a 90-day roadmap for each top gap: a named course, a real experiment in your job, and what to show at the end.",
   "Extras that save you hours: rewritten CV bullets, an interview story bank and this week's quick wins.",
@@ -43,36 +43,57 @@ const report = [
 
 const pillars = [
   {
-    p: "A. Product thinking",
-    q: "Deciding what to build",
-    areas: [
-      { a: "A1 Strategy and business", s: "Vision and strategy · market insight · business model and pricing" },
-      { a: "A2 Customer discovery", s: "User research · problem framing · experimentation" },
+    p: "1. Customer and data insight",
+    q: "Understand the customer",
+    skills: [
+      { a: "Customer discovery", s: "Research, interviews, problem framing" },
+      { a: "Data and experimentation", s: "Metrics, SQL and analysis, A/B tests" },
+      { a: "Product and UX sense", s: "Usability, design quality, taste" },
     ],
   },
   {
-    p: "B. Execution",
-    q: "Shipping and proving results",
-    areas: [
-      { a: "B1 Delivery", s: "Prioritisation and roadmapping · shipping with engineering · launch and go-to-market" },
-      { a: "B2 Data and outcomes", s: "Metrics design · data analysis · measuring impact" },
-      { a: "B3 Field deployment (FDE only)", s: "Scoping with customers · deployment and integration · field-to-product feedback" },
+    p: "2. Strategy and business",
+    q: "Decide what matters",
+    skills: [
+      { a: "Vision and strategy", s: "Market insight, vision, strategic bets" },
+      { a: "Business and outcomes", s: "Business model, pricing, owning results" },
+      { a: "Roadmap and prioritisation", s: "Trade-offs, sequencing, saying no" },
     ],
   },
   {
-    p: "C. Technology and AI",
-    q: "Knowing what is possible",
-    areas: [
-      { a: "C1 Technical and design", s: "Technical and systems understanding · design and UX sense" },
-      { a: "C2 AI fluency", s: "AI product sense · agent design · evals and quality · AI cost, risk and safety" },
+    p: "3. Execution and delivery",
+    q: "Ship it",
+    skills: [
+      { a: "Scoping and specs", s: "PRDs, requirements, MVP cuts" },
+      { a: "Shipping with the team", s: "Delivery with eng and design, quality, risk" },
+      { a: "Launch and adoption", s: "Go-to-market, enablement, iteration" },
     ],
   },
   {
-    p: "D. Leadership",
-    q: "Delivering through people",
-    areas: [
-      { a: "D1 Influence", s: "Stakeholder management · communication and storytelling" },
-      { a: "D2 People and org", s: "Coaching and people leadership · building team and process" },
+    p: "4. Technical and AI fluency",
+    q: "Use technology and AI well",
+    skills: [
+      { a: "Technical and systems fluency", s: "APIs, data, architecture trade-offs" },
+      { a: "AI product sense and prototyping", s: "When AI fits; prompt vs RAG vs fine-tune; prototypes" },
+      { a: "AI quality and agents", s: "Evals, observability, agent design, cost and safety" },
+    ],
+  },
+  {
+    p: "5. Influence and leadership",
+    q: "Lead people through it",
+    skills: [
+      { a: "Stakeholder alignment", s: "Alignment without authority, managing up" },
+      { a: "Communication and storytelling", s: "Writing, decision memos, presenting" },
+      { a: "People leadership", s: "Coaching, hiring, building team and process" },
+    ],
+  },
+  {
+    p: "6. Field deployment (FDE track)",
+    q: "Make it work at the customer",
+    skills: [
+      { a: "Customer solution scoping", s: "Success criteria the customer signs" },
+      { a: "Deployment and integration", s: "Data, APIs, workflows, security reviews" },
+      { a: "Field-to-product loop", s: "Turning field needs into product features" },
     ],
   },
 ];
@@ -92,7 +113,7 @@ const roadmap = [
 ];
 
 const tracks = [
-  { t: "Core PM", d: "The standard ladder across all 4 pillars." },
+  { t: "Core PM", d: "The standard ladder across all 5 pillars." },
   { t: "AI / Agent PM", d: "You build AI features, copilots or agents. AI fluency targets go up one level and count extra." },
   { t: "FDE PM", d: "Forward Deployed PM, embedded with customers. Adds Field deployment and weights technical and stakeholder skills." },
 ];
@@ -272,8 +293,10 @@ export default function Home() {
 
         <h2>The skill map</h2>
         <p>
-          Four pillars answer four questions every PM faces. Each pillar has 2 or 3 areas, each area 2 to 4 skills,
-          rated 1 (aware) to 5 (shapes the org).
+          Five pillars follow the PM loop: understand the customer, decide what matters, ship it, use technology and
+          AI well, and lead people through it. Three skills each, rated 1 (aware) to 5 (shapes the org). Built from
+          Ravi Mehta&apos;s Product Competency Toolkit, Intercom&apos;s PM ladder, Product-Led Alliance&apos;s skills
+          framework and current AI PM practice.
         </p>
         <SkillOctopus />
         <div className="pillars">
@@ -281,7 +304,7 @@ export default function Home() {
             <section key={p.p} className="pillar">
               <h3>{p.p}</h3>
               <p className="q">{p.q}</p>
-              {p.areas.map((a) => (
+              {p.skills.map((a) => (
                 <div key={a.a} className="area">
                   <strong>{a.a}</strong>
                   <span>{a.s}</span>

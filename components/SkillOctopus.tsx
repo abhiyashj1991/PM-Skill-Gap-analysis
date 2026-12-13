@@ -1,52 +1,56 @@
-type Pillar = { id: string; name: string; areas: string[]; x: number; y: number; tx: number; ty: number };
+type Pillar = { name: string; skills: string[]; x: number; y: number; fde?: boolean };
 
 // Skill map drawn as an octopus: the PM at the centre, one arm per pillar.
+const BW = 240;
+const BH = 108;
 const pillars: Pillar[] = [
-  { id: "A", name: "A. Product thinking", areas: ["A1 Strategy and business", "A2 Customer discovery"], x: 16, y: 20, tx: 246, ty: 92 },
-  { id: "B", name: "B. Execution", areas: ["B1 Delivery", "B2 Data and outcomes", "B3 Field deployment (FDE)"], x: 474, y: 20, tx: 474, ty: 92 },
-  { id: "C", name: "C. Technology and AI", areas: ["C1 Technical and design", "C2 AI fluency"], x: 16, y: 352, tx: 246, ty: 400 },
-  { id: "D", name: "D. Leadership", areas: ["D1 Influence", "D2 People and org"], x: 474, y: 352, tx: 474, ty: 400 },
+  { name: "1. Customer and data insight", skills: ["Customer discovery", "Data and experimentation", "Product and UX sense"], x: 12, y: 16 },
+  { name: "2. Strategy and business", skills: ["Vision and strategy", "Business and outcomes", "Roadmap and prioritisation"], x: 468, y: 16 },
+  { name: "3. Execution and delivery", skills: ["Scoping and specs", "Shipping with the team", "Launch and adoption"], x: 12, y: 206 },
+  { name: "4. Technical and AI fluency", skills: ["Technical and systems", "AI sense and prototyping", "AI quality and agents"], x: 468, y: 206 },
+  { name: "5. Influence and leadership", skills: ["Stakeholder alignment", "Communication", "People leadership"], x: 12, y: 396 },
+  { name: "6. Field deployment", skills: ["Solution scoping", "Deployment and integration", "Field-to-product loop"], x: 468, y: 396, fde: true },
 ];
 
-const W = 230;
+const HX = 360;
+const HY = 260;
 
 export default function SkillOctopus() {
   return (
     <figure className="octo">
-      <svg viewBox="0 0 720 466" role="img" aria-label="Skill map: 4 pillars and 8 areas around the PM">
+      <svg viewBox="0 0 720 520" role="img" aria-label="Skill map: the PM at the centre with one arm to each of 5 pillars, plus Field deployment for the FDE track">
         <g className="arms" fill="none" strokeWidth="9" strokeLinecap="round">
-          <path d="M318 230 C 290 200, 300 140, 246 120" />
-          <path d="M402 230 C 430 200, 420 140, 474 120" />
-          <path d="M322 290 C 290 330, 300 380, 246 400" />
-          <path d="M398 290 C 430 330, 420 380, 474 400" />
-          <path d="M340 300 C 336 340, 352 360, 340 392" />
-          <path d="M380 300 C 384 340, 368 360, 380 392" />
+          {pillars.map((p) => {
+            const ex = p.x < HX ? p.x + BW : p.x;
+            const ey = p.y + BH / 2;
+            const sx = p.x < HX ? HX - 40 : HX + 40;
+            const sy = HY + (ey - HY) * 0.25;
+            const mx = (sx + ex) / 2;
+            return (
+              <path
+                key={p.name}
+                className={p.fde ? "fde" : ""}
+                d={`M${sx} ${sy} C ${mx} ${sy + (ey - sy) * 0.1}, ${mx} ${ey}, ${ex} ${ey}`}
+              />
+            );
+          })}
         </g>
-        <g className="suckers">
-          <circle cx="290" cy="170" r="3" />
-          <circle cx="278" cy="145" r="3" />
-          <circle cx="430" cy="170" r="3" />
-          <circle cx="442" cy="145" r="3" />
-          <circle cx="290" cy="345" r="3" />
-          <circle cx="278" cy="372" r="3" />
-          <circle cx="430" cy="345" r="3" />
-          <circle cx="442" cy="372" r="3" />
-        </g>
-        <ellipse className="head" cx="360" cy="250" rx="72" ry="62" />
-        <circle cx="336" cy="244" r="6" className="eye" />
-        <circle cx="384" cy="244" r="6" className="eye" />
-        <text x="360" y="282" textAnchor="middle" className="hname">PM</text>
+        <ellipse className="head" cx={HX} cy={HY} rx="70" ry="62" />
+        <circle cx={HX - 22} cy={HY - 8} r="6" className="eye" />
+        <circle cx={HX + 22} cy={HY - 8} r="6" className="eye" />
+        <text x={HX} y={HY + 28} textAnchor="middle" className="hname">PM</text>
         {pillars.map((p) => (
-          <g key={p.id}>
-            <rect x={p.x} y={p.y} width={W} height={36 + p.areas.length * 26} rx="10" className="pbox" />
+          <g key={p.name}>
+            <rect x={p.x} y={p.y} width={BW} height={BH} rx="10" className={p.fde ? "pbox fde" : "pbox"} />
             <text x={p.x + 14} y={p.y + 26} className="pname">{p.name}</text>
-            {p.areas.map((a, i) => (
-              <text key={a} x={p.x + 14} y={p.y + 54 + i * 24} className="parea">{a}</text>
+            {p.skills.map((s, i) => (
+              <text key={s} x={p.x + 14} y={p.y + 52 + i * 22} className="parea">{s}</text>
             ))}
+            {p.fde && <text x={p.x + BW - 14} y={p.y + 26} textAnchor="end" className="ftag">FDE track</text>}
           </g>
         ))}
       </svg>
-      <figcaption>The skill map: 4 pillars, 8 areas, 22 skills (25 on the FDE track).</figcaption>
+      <figcaption>The skill map: 5 pillars, 15 skills. FDE PMs add Field deployment (18 skills).</figcaption>
     </figure>
   );
 }
