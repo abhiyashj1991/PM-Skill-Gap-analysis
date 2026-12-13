@@ -9,24 +9,36 @@ const instructions = readFileSync(
   "utf8",
 );
 
-const VERSION = "v0.3 · December 2026";
+const VERSION = "v0.4 · December 2026";
 
 const highlights = [
   "Free. Runs in the AI chat you already use: Claude, ChatGPT or Gemini.",
-  "Reads all your proof of work, not just a CV: LinkedIn, PRDs, launches, metrics, talks, side projects, reviews.",
-  "Asks follow-up questions about your real stories before it scores anything.",
+  "Starts from your CV and LinkedIn URL, then reads any other proof of work: PRDs, launches, metrics, talks, GitHub.",
+  "Shows you a profile card first, with your PM archetype and superpower, and asks follow-up questions before scoring.",
   "Scores 22 skills in 4 pillars against your target level and track: Core, AI / Agent, or FDE PM.",
-  "Draws your skill radar chart: current vs target, area by area.",
-  "Gives a 90-day roadmap for each top gap: which course, which on-the-job experiment, and what to show at the end.",
-  "Nothing is uploaded to this site. Your files stay in your own chat.",
+  "Gives you a readiness score, a skill radar chart and a blind-spot check.",
+  "Builds a 90-day roadmap for each top gap: a named course, a real experiment in your job, and what to show at the end.",
+  "Extras that save you hours: rewritten CV bullets, an interview story bank and this week's quick wins.",
 ];
 
 const proof = [
-  { t: "Profile", d: "LinkedIn PDF, CV, portfolio site" },
+  { t: "Required", d: "Your CV (PDF or Word) and your LinkedIn profile URL" },
   { t: "Documents", d: "PRDs, strategy docs, roadmaps, post-mortems, research" },
   { t: "Results", d: "Metric screenshots, launch notes, A/B test write-ups" },
-  { t: "Public work", d: "Blog posts, talks, podcasts, GitHub, side projects" },
+  { t: "Public work", d: "Portfolio, blog, talks, GitHub, Product Hunt or app store pages" },
   { t: "Feedback", d: "Performance reviews, LinkedIn recommendations" },
+];
+
+const report = [
+  { t: "Your snapshot", d: "Readiness score, verdict, PM archetype, superpower and a one-line personal brand." },
+  { t: "Skill radar", d: "Current vs target for every area, plus your self-rating if you give one." },
+  { t: "Blind-spot check", d: "Hidden strengths you undersell, and skills you rate higher than your evidence shows." },
+  { t: "Skill tables", d: "One per pillar, every score with its evidence and confidence." },
+  { t: "Top 3 gaps", d: "Ranked by importance and effort, so you start with the best bet." },
+  { t: "90-day roadmaps", d: "Learn, practise, prove. Named courses, real experiments, a mentor to find." },
+  { t: "Quick wins", d: "3 things under an hour each to start this week." },
+  { t: "Make it visible", d: "3 rewritten CV bullets and 3 interview stories from your own work." },
+  { t: "What next", d: "Compare to a job post, practise an interview, get a 360 from your manager, and more." },
 ];
 
 const pillars = [
@@ -87,12 +99,16 @@ const tracks = [
 
 const faqs = [
   {
-    q: "Which AI chat should I use?",
-    a: "Any that can read attached files. Claude and ChatGPT can also draw the radar chart; others show a text chart. A paid plan helps when you share many documents.",
+    q: "Why is a CV required? Can it read my LinkedIn URL?",
+    a: "Your CV is the one source that always has your full history, so every report starts there. The chat opens your LinkedIn URL if it can browse the web. LinkedIn often shows a login wall, so if the page doesn't load, the chat asks for your profile PDF instead and never guesses.",
   },
   {
-    q: "I don't have a CV handy. Can I still use it?",
-    a: "Yes. Any proof of work counts: your LinkedIn PDF, a PRD, a launch post, a talk. The chat asks follow-up questions to fill in the rest.",
+    q: "Quick scan or deep dive?",
+    a: "Quick scan reads your CV and LinkedIn and gives a short report in about 5 minutes. Deep dive adds follow-up questions, the blind-spot check, roadmaps, quick wins and your story bank. Start with deep dive if you have 20 minutes.",
+  },
+  {
+    q: "Which AI chat should I use?",
+    a: "Any that can read attached files. Claude and ChatGPT can also draw the radar chart; others show a text chart. A paid plan helps when you share many documents.",
   },
   {
     q: "Is my data stored anywhere?",
@@ -171,12 +187,11 @@ export default function Home() {
         </div>
 
         <h2 id="how">How to use it</h2>
-        <p>It takes 15 to 20 minutes, including the follow-up questions.</p>
+        <p>Quick scan takes about 5 minutes. Deep dive takes about 20 minutes, including follow-up questions, and gives the full report.</p>
         <ol className="steps">
           <li>
-            <strong>Gather your proof of work.</strong> Anything that shows how you work. A CV helps but isn&apos;t
-            required. Your LinkedIn profile as a PDF: open your profile, click <em>More</em>, then{" "}
-            <em>Save to PDF</em>.
+            <strong>Gather your CV and LinkedIn URL.</strong> Both are needed. Add any other proof of work you have:
+            the more real work the chat sees, the sharper your scores.
             <ul className="proof">
               {proof.map((p) => (
                 <li key={p.t}>
@@ -193,12 +208,13 @@ export default function Home() {
             once and reuse it.
           </li>
           <li>
-            <strong>Attach your files</strong> with the paperclip or + button. Attach them rather than pasting their
-            text.
+            <strong>Attach your CV and other files</strong> with the paperclip or + button, and paste your LinkedIn
+            URL and any other links. If the chat can&apos;t open LinkedIn, it will ask for your profile PDF (profile,{" "}
+            <em>More</em>, <em>Save to PDF</em>).
           </li>
           <li>
-            <strong>Answer the questions.</strong> First your target role and track. Then the chat writes a short
-            profile snapshot for you to correct, and asks up to 5 follow-up questions about real projects where
+            <strong>Check your profile card and answer a few questions.</strong> Pick your target role, track and mode.
+            The chat shows your profile card to correct, then asks up to 5 questions about real projects where
             evidence is thin.
           </li>
           <li>
@@ -208,11 +224,14 @@ export default function Home() {
         </ol>
 
         <h2>What you get</h2>
-        <p>
-          A readiness verdict (Ready, Close, 6 to 12 months, or 12+ months), your skill radar chart, a skill table
-          grouped by pillar with the evidence behind every score, your top 3 strengths and gaps, and a roadmap for
-          each gap.
-        </p>
+        <div className="grid3">
+          {report.map((r) => (
+            <div key={r.t} className="rcard">
+              <strong>{r.t}</strong>
+              <span>{r.d}</span>
+            </div>
+          ))}
+        </div>
         <RadarChart />
 
         <h3 className="mt">A 90-day roadmap for each top gap</h3>

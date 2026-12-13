@@ -132,3 +132,11 @@ figcaption { font-size: 14px; color: var(--mute); text-align: center; margin-top
 @media (max-width: 600px) {
   .phases, .pillars { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* v0.4 */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 8px; }
+.rcard { background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+.rcard strong { display: block; }
+.rcard span { font-size: 14.5px; color: var(--mute); }
+@media (max-width: 700px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }

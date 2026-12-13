@@ -1,6 +1,67 @@
-# PM Skill Gap landing page
+# PM Skill Gap Finder
 
-Next.js 15 + TypeScript, static export.
+A free, open instruction file that turns Claude, ChatGPT, Gemini or any LLM into a skill gap coach for Product Managers. It builds your profile from your CV, LinkedIn and proof of work, scores you against the PM role you want, and gives you a 90-day roadmap to close the gap.
+
+This repo has three things:
+
+| Part | Path | What it is |
+| --- | --- | --- |
+| Instruction file | `public/pm-skill-gap-instructions.md` (and `.txt`) | The product. Paste it into any AI chat. |
+| Claude Skill | `skill/pm-skill-gap-analysis/SKILL.md` (zipped in `public/`) | The same instructions packaged as a Claude Skill. |
+| Landing page | `app/`, `components/` | Next.js 15 + TypeScript site that explains the tool and lets people copy or download it. |
+
+Current version: **v0.4** (December 2026).
+
+---
+
+## How it works for the user
+
+1. **Intake.** Upload your CV (required) and share your LinkedIn URL. Pick a target level (APM to Director+), a track (Core PM, AI / Agent PM, FDE PM) and a mode (Quick scan, about 5 minutes, or Deep dive, about 20 minutes). Optionally add PRDs, launch results, talks, GitHub, a portfolio or a job post.
+2. **Your profile.** The chat reads every source, cross-checks the CV against LinkedIn, and shows a profile card: career arc, best outcomes, PM archetype and superpower. You correct anything it got wrong.
+3. **A few questions** (Deep dive). Up to 2 rounds of at most 5 questions about real projects, aimed at the skills with the weakest evidence.
+4. **Scoring.** 22 skills (25 on the FDE track) scored 1 to 5, weighted by source quality, each with evidence and a confidence level.
+5. **Your report.** Snapshot, radar chart, blind-spot check, skill tables per pillar, top 3 gaps, 90-day roadmaps, quick wins, CV bullet rewrites, interview story bank, and a 12-month path.
+6. **What next.** A menu: compare with a job description, practise an interview, build a weekly calendar, rewrite your LinkedIn About, run a 360 with your manager, or challenge a score.
+
+### LinkedIn URLs
+
+If the chat can browse, it opens the public profile. LinkedIn often shows a login wall to bots, so the chat checks what actually loaded. If it gets a login page or almost nothing, it asks for the profile PDF (profile, More, Save to PDF) and never guesses content from a URL.
+
+## The framework
+
+4 pillars, 8 areas, 22 skills. Scale: 1 Aware, 2 Practising, 3 Independent, 4 Multiplier, 5 Shaper.
+
+| Pillar | Area | Skills |
+| --- | --- | --- |
+| A. Product thinking | A1 Strategy and business | Vision and strategy; market and competitive insight; business model and pricing |
+| | A2 Customer discovery | User research; problem framing; experimentation |
+| B. Execution | B1 Delivery | Prioritisation and roadmapping; shipping with engineering and design; launch and go-to-market |
+| | B2 Data and outcomes | Metrics design; data analysis; measuring impact |
+| | B3 Field deployment (FDE only) | Solution scoping with customers; deployment and integration; field-to-product feedback |
+| C. Technology and AI | C1 Technical and design | Technical and systems understanding; design and UX sense |
+| | C2 AI fluency | AI product sense; agent design; evals and quality; AI cost, risk and safety |
+| D. Leadership | D1 Influence | Stakeholder management; communication and storytelling |
+| | D2 People and org | Coaching and people leadership; building team and process |
+
+Target levels per role and track adjustments are in the instruction file. They are a first draft based on public PM career ladders and should be calibrated with testers.
+
+**Scoring.** Gap = target − current. Priority = gap × weight (1.5 for priority skills of the track or job description) × confidence. Readiness % = how much of the target bar the evidence covers. Source weights favour shipped results and real documents over CV claims and self-ratings.
+
+## How it compares to other tools
+
+We reviewed existing PM and career skill gap tools before v0.4:
+
+| Tool | What it does well | What PM Skill Gap Finder adds |
+| --- | --- | --- |
+| [Productboard "PM Skill Gap Analysis" prompt](https://www.productboard.com/product-management-prompts-library/pm-skill-gap-analysis/) | 8 PM dimensions, gap bands, 90-day plan, "superpower" brand statement | Evidence from CV, LinkedIn and work instead of self-ratings only; AI and FDE tracks; named courses and experiments |
+| [PMwheel (Mind the Product)](https://www.mindtheproduct.com/the-pmwheel-a-compass-for-the-product-manager-development-journey/) | Spider chart; self vs manager vs peer overlay | Same radar view, generated automatically, with an optional 360 re-score |
+| [airfocus skill gap method](https://airfocus.com/blog/how-to-identify-skill-gaps-as-product-manager) | Johari window for blind spots; importance vs difficulty | Blind-spot check (self-rating vs evidence) and importance × effort ranking of gaps |
+| [Demand Metric PM skills assessment](https://demandmetric.com/content/product-management-skills-assessment), [Xebia PPM self-assessment](https://academy.xebia.com/?p=37952) | Structured questionnaires | No questionnaire to fill in: the profile is built from your real work |
+| Generic AI career gap tools (for example [Coursera's overview](https://coursera.org/articles/best-ai-tools-for-career)) | Resume vs job description matching | PM-specific ladder, evidence for every score, roadmap tied to your current job |
+
+## Run the landing page locally
+
+Requires Node.js 18.18 or later.
 
 ```bash
 npm install
@@ -8,14 +69,37 @@ npm run dev     # http://localhost:3000
 npm run build   # static site in out/
 ```
 
-Deploy `out/` to any static host (Vercel, Netlify, S3). Instruction file and Claude Skill zip are in `public/`.
+## Deploy
 
-## Deploy on Vercel
+**Vercel (recommended).** Import this repo at [vercel.com/new](https://vercel.com/new), keep the defaults, click Deploy. Every push to `main` redeploys.
 
-1. In Vercel, click **Add New → Project** and import this repo.
-2. Keep the defaults (framework: Next.js) and click **Deploy**.
-3. Every push to `main` redeploys.
+**Any static host.** `npm run build`, then upload `out/` (for example drag it onto Netlify Drop).
 
-## Update the instructions
+## Update the tool
 
-Edit `public/pm-skill-gap-instructions.md`, copy it to `public/pm-skill-gap-instructions.txt`, and bump `VERSION` in `app/page.tsx`.
+1. Edit `public/pm-skill-gap-instructions.md`.
+2. Sync the copies:
+   ```bash
+   cp public/pm-skill-gap-instructions.md public/pm-skill-gap-instructions.txt
+   { printf -- '---\nname: pm-skill-gap-analysis\ndescription: <keep the current description>\n---\n\n'; sed '1,3d' public/pm-skill-gap-instructions.md; } > skill/pm-skill-gap-analysis/SKILL.md
+   (cd skill && zip -qr ../public/pm-skill-gap-analysis-skill.zip pm-skill-gap-analysis)
+   ```
+3. Bump `VERSION` in `app/page.tsx` and the version line at the top of the instruction file.
+
+## Test before launch
+
+Use `docs/tester-feedback.md` with 5 to 10 PMs across levels and tracks. Launch bar: 7 of 10 rate the scores as fair (4 or 5 out of 5).
+
+## Privacy
+
+The site stores nothing. Users share their CV and files inside their own AI chat account, under that provider's privacy settings.
+
+## Repo structure
+
+```
+app/                  Next.js app (page, layout, styles)
+components/           CopyButton, RadarChart, SkillOctopus
+public/               instruction file (.md, .txt) and Claude Skill zip
+skill/                Claude Skill source (SKILL.md)
+docs/                 tester feedback form
+```
