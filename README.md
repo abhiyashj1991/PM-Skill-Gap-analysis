@@ -72,9 +72,16 @@ npm run build   # static site in out/
 
 ## Deploy
 
-**Vercel (recommended).** Import this repo at [vercel.com/new](https://vercel.com/new), keep the defaults, click Deploy. Every push to `main` redeploys.
+**GitHub Pages (set up).** `.github/workflows/pages.yml` builds the site and publishes it on every push to `main`.
+1. One-time: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run the workflow from the **Actions** tab).
+3. Live at `https://abhiyashj1991.github.io/pm-skill-gap-analysis/`.
 
-**Any static host.** `npm run build`, then upload `out/` (for example drag it onto Netlify Drop).
+The workflow sets `PAGES_BASE_PATH` so assets load under the repo path. Leave it unset everywhere else.
+
+**Vercel.** Import this repo at [vercel.com/new](https://vercel.com/new), keep the defaults, click Deploy.
+
+**Any static host.** `npm run build`, then upload `out/`.
 
 ## Update the tool
 
